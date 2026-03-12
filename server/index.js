@@ -12,9 +12,22 @@ const DEEPSEEK_API_URL =
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY
 const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat'
 
+// 允许 Vercel 前端域名和本地开发；避免被托管平台覆盖
+const ALLOWED_ORIGINS = [
+  /^https:\/\/[^/]+\.vercel\.app$/,
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173',
+]
 app.use(
   cors({
-    origin: true,
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true)
+      const ok = ALLOWED_ORIGINS.some((o) =>
+        typeof o === 'string' ? o === origin : o.test(origin),
+      )
+      return cb(null, ok ? origin : false)
+    },
     credentials: true,
   }),
 )
