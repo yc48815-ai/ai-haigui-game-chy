@@ -1,0 +1,12 @@
+{
+  "name": "ai-haigui-game",
+  "private": true,
+  "description": "AI 海龟汤：前端 + 后端",
+  "scripts": {
+    "start": "node server/index.js",
+    "postinstall": "cd server && npm install"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
